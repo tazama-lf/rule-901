@@ -4,8 +4,6 @@
 on:
   push:
     branches: [dev]
-  repository_dispatch:
-    types: [rule-executer-update]
   workflow_dispatch:
 jobs:
   build:
@@ -13,4 +11,5 @@ jobs:
     with:
       rule_number: "901"
       rule_org: "tazama-lf"
+      node_version: ${{ vars.NODE_VERSION || '24' }}
     secrets: inherit
